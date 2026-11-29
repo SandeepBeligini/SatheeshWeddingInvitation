@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vijay & Rashmika – Wedding Invitation</title>
+<meta property="og:title" content="Vijay & Rashmika – Wedding Invitation">
+<meta property="og:image" content="images/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Lora:ital@0;1&family=Noto+Serif+Telugu:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#5a1020;--maroon2:#3b0a15;--gold:#c9a24b;--gold2:#e8cf8f;--ivory:#fbf4e4;--ink:#2a1a1a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Lora',Georgia,serif;background:var(--ivory);color:var(--ink);line-height:1.7;overflow-x:hidden}
+h1,h2,h3{font-family:'Marcellus',Georgia,serif;font-weight:400}
+img{max-width:100%;display:block}
+section{padding:72px 22px;max-width:980px;margin:auto;text-align:center}
+.dark{background:var(--maroon);color:var(--ivory);max-width:none}
+.dark>.in{max-width:980px;margin:auto}
+h2{font-size:clamp(28px,6vw,42px);color:var(--maroon);margin-bottom:8px}
+.dark h2{color:var(--gold2)}
+.sub{font-style:italic;opacity:.8;margin-bottom:40px}
+.rule{width:120px;height:1px;background:var(--gold);margin:18px auto;position:relative}
+.rule:after{content:"❖";position:absolute;left:50%;top:-11px;transform:translateX(-50%);background:var(--ivory);color:var(--gold);padding:0 8px;font-size:14px}
+.dark .rule:after{background:var(--maroon)}
+
+/* Gate (tap to open + start music) */
+#gate{position:fixed;inset:0;z-index:50;background:var(--maroon2) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ivory);text-align:center;padding:24px;transition:opacity .8s,visibility .8s}
+#gate.hide{opacity:0;visibility:hidden}
+#gate:before{content:"";position:absolute;inset:14px;border:1px solid var(--gold);pointer-events:none}
+#gate .to{color:var(--gold2);font-style:italic;margin-bottom:6px}
+#gate h1{font-size:clamp(34px,9vw,64px);line-height:1.15;margin:10px 0 26px}
+button.cta{font:inherit;background:var(--gold);color:var(--maroon2);border:0;padding:13px 34px;font-size:17px;cursor:pointer;letter-spacing:.04em}
+button.cta:hover,button.cta:focus-visible{background:var(--gold2)}
+
+/* Hero */
+#hero{min-height:100svh;max-width:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;color:#fff;background:linear-gradient(transparent 30%,rgba(40,5,12,.85)),var(--hero,var(--maroon)) center/cover;padding-bottom:60px}
+#hero .gan{color:var(--gold2);letter-spacing:.2em;font-size:14px;margin-bottom:12px}
+#hero h1{font-size:clamp(46px,12vw,110px);line-height:1}
+#hero .amp{font-family:'Marcellus';color:var(--gold2);font-size:clamp(28px,6vw,48px);margin:6px 0}
+#hero p{margin-top:18px;font-size:18px}
+
+/* Couple */
+.couple{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.person .ph{aspect-ratio:3/4;border-radius:200px 200px 8px 8px;border:3px solid var(--gold);background:var(--maroon) center/cover;margin-bottom:16px}
+.person h3{font-size:24px;color:var(--maroon)}
+.person small{display:block;opacity:.75}
+@media(max-width:560px){.couple{gap:14px}.person h3{font-size:18px}}
+
+/* Countdown */
+.cd{display:flex;justify-content:center;gap:14px;margin-top:10px}
+.cd div{border:1px solid var(--gold);min-width:70px;padding:12px 6px}
+.cd b{display:block;font:400 32px 'Marcellus'}
+.cd span{font-size:13px;opacity:.8}
+
+/* Events */
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.ev{background:#fff;border:1px solid var(--gold2);padding:28px 18px}
+.ev .ic{width:84px;height:84px;margin:0 auto 12px;border-radius:50%;background:var(--maroon) center/cover;border:2px solid var(--gold)}
+.ev h3{color:var(--maroon);font-size:22px}
+.ev .t{color:#8a6a1f;margin:4px 0}
+.ev a{display:inline-block;margin-top:10px;color:var(--maroon);border-bottom:1px solid var(--gold);text-decoration:none}
+
+/* Gallery */
+.gal{columns:2 160px;column-gap:10px}
+.gal img{width:100%;margin-bottom:10px;cursor:zoom-in;border:2px solid #fff;box-shadow:0 2px 8px #0002}
+#lb{position:fixed;inset:0;background:#000d;z-index:60;display:none;align-items:center;justify-content:center}
+#lb.on{display:flex}
+#lb img{max-height:92vh;max-width:94vw}
+
+/* RSVP */
+form{display:grid;gap:14px;max-width:460px;margin:auto;text-align:left}
+input,select,textarea{font:inherit;padding:12px;border:1px solid var(--gold);background:#fff;width:100%}
+label{font-size:15px}
+.choice{display:flex;gap:10px}
+.choice label{flex:1;border:1px solid var(--gold);padding:10px;text-align:center;cursor:pointer;background:#fff}
+.choice input{display:none}
+.choice input:checked+span{font-weight:bold}
+.choice label:has(input:checked){background:var(--maroon);color:var(--ivory)}
+.video{aspect-ratio:16/9;width:100%;border:2px solid var(--gold)}
+footer{background:var(--maroon2);color:var(--gold2);text-align:center;padding:50px 20px 90px}
+footer .te{font:600 34px 'Noto Serif Telugu',serif;margin-top:10px}
+
+/* Music button */
+#music{position:fixed;right:16px;bottom:16px;z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--maroon);color:var(--gold2);font-size:20px;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- Tap-to-open screen. Browsers block autoplay, so music starts on this tap. -->
+<div id="gate">
+  <div class="to" id="toLine"></div>
+  <div>You are invited to the wedding of</div>
+  <h1 id="gateNames"></h1>
+  <button class="cta" id="openBtn">Open invitation</button>
+</div>
+
+<header id="hero" class="dark">
+  <div class="gan" id="blessing"></div>
+  <h1 id="h1"></h1><div class="amp">&amp;</div><h1 id="h2"></h1>
+  <p id="heroDate"></p><p id="heroVenue"></p>
+</header>
+
+<section>
+  <h2>The Couple</h2><div class="rule"></div>
+  <p class="sub" id="coupleLine"></p>
+  <div class="couple" id="couple"></div>
+</section>
+
+<section class="dark"><div class="in">
+  <h2>Counting down to the big day</h2><div class="rule"></div>
+  <div class="cd" id="cd"></div>
+</div></section>
+
+<section>
+  <h2>The Wedding Journey</h2><div class="rule"></div>
+  <p class="sub">Walk with us, function to function.</p>
+  <div class="events" id="events"></div>
+</section>
+
+<section class="dark" id="gallerySec"><div class="in">
+  <h2>Before the Vows</h2><div class="rule"></div>
+  <p class="sub">Little moments from the years that brought us here.</p>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section id="videoSec" hidden>
+  <h2>Our Story</h2><div class="rule"></div>
+  <iframe class="video" id="yt" allowfullscreen loading="lazy" title="Wedding video"></iframe>
+</section>
+
+<section>
+  <h2>Bless Us With Your Presence</h2><div class="rule"></div>
+  <p class="sub">Let us know if you can join us, so we may keep a place for you.</p>
+  <form id="rsvp">
+    <input name="name" id="rName" placeholder="Your name" required>
+    <div class="choice">
+      <label><input type="radio" name="att" value="With joy, we will be there" checked><span>With joy, we will be there</span></label>
+      <label><input type="radio" name="att" value="With regret, we cannot come"><span>With regret, we cannot</span></label>
+    </div>
+    <select name="guests" aria-label="Number of guests"><option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5+ guests</option></select>
+    <textarea name="msg" rows="3" placeholder="Message for the couple (optional)"></textarea>
+    <button class="cta" type="submit">Send RSVP on WhatsApp</button>
+  </form>
+</section>
+
+<footer>
+  <div>We await your gracious presence and your blessings</div>
+  <div class="te">శుభమస్తు</div>
+</footer>
+
+<button id="music" aria-label="Toggle music" title="Music on/off">♪</button>
+<audio id="bgm" loop preload="auto"></audio>
+<div id="lb"><img alt=""></div>
+
+<script>
+/* =====================================================
+   EDIT THIS BLOCK ONLY — everything else updates itself
+   Put your files in the /images and /music folders
+   ===================================================== */
+const CONFIG = {
+  groom: { name: "Vijay",    full: "Vijay Deverakonda",  parents: "Deverakonda Govardhan Rao & Deverakonda Madhavi", photo: "images/groom.jpg" },
+  bride: { name: "Rashmika", full: "Rashmika Mandanna",  parents: "Madan Mandanna & Suman Mandanna",                 photo: "images/bride.jpg" },
+  blessing: "|| Shree Ganeshay Namah ||",
+  coupleLine: "Two families, many blessings, one timeless celebration.",
+  weddingDate: "2026-10-26T10:00:00+05:30",   // used for countdown
+  dateText: "Monday, October 26, 2026",
+  venue: "ITC Mementos, Udaipur, Rajasthan",
+  heroImage: "images/hero.jpg",
+  music: "music/song.mp3",                    // your song (mp3)
+  youtubeId: "",                              // e.g. "xJKwD24GJtw" (leave "" to hide)
+  whatsappNumber: "919999999999",             // RSVPs go here (country code + number, no +)
+  events: [
+    { title: "Mehendi",         when: "24 Oct 2026 · 5:00 PM onwards",  venue: "ITC Mementos, Udaipur", map: "https://maps.google.com", img: "images/mehendi.jpg" },
+    { title: "Haldi & Sangeet", when: "25 Oct 2026 · 10:48 AM",         venue: "ITC Mementos, Udaipur", map: "https://maps.google.com", img: "images/haldi.jpg" },
+    { title: "Telugu Wedding",  when: "26 Oct 2026 · 10:00 AM onwards", venue: "ITC Mementos, Udaipur", map: "https://maps.google.com", img: "images/wedding.jpg" },
+    { title: "Kodava Ceremony", when: "26 Oct 2026 · 6:30 PM onwards",  venue: "ITC Mementos, Udaipur", map: "https://maps.google.com", img: "images/kodava.jpg" }
+  ],
+  gallery: [ "images/g1.jpg","images/g2.jpg","images/g3.jpg","images/g4.jpg","images/g5.jpg","images/g6.jpg" ]
+};
+/* ===================================================== */
+
+const $ = id => document.getElementById(id);
+const C = CONFIG;
+const guest = new URLSearchParams(location.search).get("to") || "";
+const bg = u => `url("${u}")`;
+
+document.title = `${C.groom.name} & ${C.bride.name} – Wedding Invitation`;
+$("toLine").textContent = guest ? `Dear ${guest},` : "";
+$("gateNames").textContent = `${C.groom.name} & ${C.bride.name}`;
+$("gate").style.backgroundImage = bg(C.heroImage);
+$("hero").style.setProperty("--hero", bg(C.heroImage));
+$("blessing").textContent = C.blessing;
+$("h1").textContent = C.groom.name; $("h2").textContent = C.bride.name;
+$("heroDate").textContent = C.dateText; $("heroVenue").textContent = C.venue;
+$("coupleLine").textContent = C.coupleLine;
+if (guest) $("rName").value = guest;
+
+$("couple").innerHTML = [C.groom, C.bride].map((p, i) => `
+  <div class="person"><div class="ph" style="background-image:${bg(p.photo)}"></div>
+  <h3>${p.full}</h3><small>${i ? "Daughter" : "Son"} of<br>${p.parents}</small></div>`).join("");
+
+$("events").innerHTML = C.events.map(e => `
+  <div class="ev"><div class="ic" style="background-image:${bg(e.img)}"></div>
+  <h3>${e.title}</h3><div class="t">${e.when}</div><div>${e.venue}</div>
+  <a href="${e.map}" target="_blank" rel="noopener">View map</a></div>`).join("");
+
+$("gal").innerHTML = C.gallery.map(src => `<img src="${src}" alt="Photo of the couple" loading="lazy" onerror="this.remove()">`).join("");
+$("gal").addEventListener("click", e => { if (e.target.tagName === "IMG") { $("lb").firstElementChild.src = e.target.src; $("lb").classList.add("on"); } });
+$("lb").onclick = () => $("lb").classList.remove("on");
+
+if (C.youtubeId) { $("yt").src = `https://www.youtube.com/embed/${C.youtubeId}?rel=0&modestbranding=1`; $("videoSec").hidden = false; }
+
+/* Countdown */
+function tick() {
+  let d = Math.max(0, new Date(C.weddingDate) - new Date()) / 1000;
+  const v = [["Days", 86400], ["Hours", 3600], ["Minutes", 60], ["Seconds", 1]].map(([l, s]) => {
+    const n = Math.floor(d / s); d -= n * s; return `<div><b>${String(n).padStart(2, "0")}</b><span>${l}</span></div>`;
+  });
+  $("cd").innerHTML = v.join("");
+}
+tick(); setInterval(tick, 1000);
+
+/* Music */
+const a = $("bgm"), mb = $("music");
+a.src = C.music;
+const setIcon = () => mb.textContent = a.paused ? "✕" : "♪";
+$("openBtn").onclick = () => { $("gate").classList.add("hide"); a.play().catch(() => {}); setIcon(); };
+mb.onclick = () => { a.paused ? a.play().catch(() => {}) : a.pause(); setIcon(); };
+a.addEventListener("play", setIcon); a.addEventListener("pause", setIcon); setIcon();
+
+/* RSVP via WhatsApp */
+$("rsvp").addEventListener("submit", e => {
+  e.preventDefault();
+  const f = new FormData(e.target);
+  const text = `${f.get("att")}\nName: ${f.get("name")}\nGuests: ${f.get("guests")}` + (f.get("msg") ? `\nMessage: ${f.get("msg")}` : "") + `\n(${C.groom.name} & ${C.bride.name} wedding)`;
+  window.open(`https://wa.me/${C.whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank");
+});
+</script>
+</body>
+</html>
