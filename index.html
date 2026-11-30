@@ -27,11 +27,24 @@ h2{font-size:clamp(28px,6vw,42px);color:var(--maroon);margin-bottom:8px}
 .dark .rule:after{background:var(--maroon)}
 
 /* Gate (tap to open + start music) */
-#gate{position:fixed;inset:0;z-index:50;background:var(--ivory);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--maroon);text-align:center;padding:24px;transition:opacity .8s,visibility .8s;overflow:hidden}
-#gate.hide{opacity:0;visibility:hidden}
-#gate:before{content:"";position:absolute;inset:14px;border:1px solid var(--gold);pointer-events:none;z-index:2}
-#gate:after{content:"";position:absolute;inset:0;background:var(--gate-bg) center/contain no-repeat;opacity:.28;pointer-events:none}
-#gate>*{position:relative;z-index:1}
+#gate{position:fixed;inset:0;z-index:50;color:var(--maroon);text-align:center;perspective:1600px;overflow:hidden;--w:min(90vw,68vh)}
+#gate.hide{visibility:hidden}
+.door{position:absolute;top:0;bottom:0;width:50%;background:var(--ivory);transition:transform 1.4s cubic-bezier(.7,0,.2,1);backface-visibility:hidden}
+.door:before{content:"";position:absolute;inset:0;background:var(--gate-bg) no-repeat;background-size:var(--w) auto;opacity:.28}
+.door.l{left:0;transform-origin:left center;border-right:1px solid var(--gold);box-shadow:inset -14px 0 0 -13px var(--gold)}
+.door.r{right:0;transform-origin:right center;border-left:1px solid var(--gold)}
+.door.l:before{background-position:calc(50vw - var(--w)/2) center}
+.door.r:before{background-position:calc(0px - var(--w)/2) center}
+#gate .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;transition:opacity .5s}
+#gate .face:before{content:"";position:absolute;inset:14px;border:1px solid var(--gold);pointer-events:none}
+#gate.open .face{opacity:0}
+/* opening styles — choose with CONFIG.openAnimation */
+#gate.open[data-anim="doors"] .door.l{transform:rotateY(-105deg)}
+#gate.open[data-anim="doors"] .door.r{transform:rotateY(105deg)}
+#gate[data-anim="slideup"],#gate[data-anim="zoom"],#gate[data-anim="fade"]{transition:transform 1.3s cubic-bezier(.7,0,.2,1),opacity 1.3s}
+#gate.open[data-anim="slideup"]{transform:translateY(-100%)}
+#gate.open[data-anim="zoom"]{transform:scale(1.6);opacity:0}
+#gate.open[data-anim="fade"]{opacity:0}
 #gate .to{color:#8a6a1f;font-style:italic;margin-bottom:6px}
 #gate h1{font-size:clamp(34px,9vw,64px);line-height:1.15;margin:10px 0 26px}
 button.cta{font:inherit;background:var(--gold);color:var(--maroon2);border:0;padding:13px 34px;font-size:17px;cursor:pointer;letter-spacing:.04em}
@@ -67,6 +80,33 @@ button.cta:hover,button.cta:focus-visible{background:var(--gold2)}
 .ev .t{color:#8a6a1f;margin:4px 0}
 .ev a{display:inline-block;margin-top:10px;color:var(--maroon);border-bottom:1px solid var(--gold);text-decoration:none}
 
+
+/* Card details (from the printed card) */
+.card{max-width:760px;margin:auto;background:#fffaf0;border:2px solid var(--maroon);outline:1px solid var(--gold);outline-offset:-8px;padding:44px 26px;color:var(--maroon)}
+.card .kicker{font-size:14px;letter-spacing:.12em;opacity:.8}
+.card h2{margin:6px 0 14px}
+.card .nm{font:400 clamp(30px,7vw,44px) 'Marcellus',serif;margin:2px 0}
+.card .te{font-family:'Noto Serif Telugu',serif;font-weight:600;line-height:1.9;margin:4px 0}
+.card hr{border:0;border-top:1px solid var(--gold);margin:22px 0}
+.card .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card b{font-weight:600}
+@media(max-width:560px){.card .two{grid-template-columns:1fr}}
+
+
+/* Ganesha */
+.gimg{width:clamp(110px,26vw,170px);height:auto;margin:0 auto 10px;filter:drop-shadow(0 4px 10px #0003)}
+.om{font:400 clamp(54px,14vw,84px)/1 'Noto Serif Telugu',serif;color:var(--gold);margin-bottom:6px}
+#hero .gimg{width:clamp(90px,20vw,130px)}
+#hero .om{font-size:clamp(44px,10vw,64px)}
+/* Scroll animations */
+.rv{opacity:0;transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.up{transform:translateY(46px)}
+.rv.left{transform:translateX(-70px)}
+.rv.right{transform:translateX(70px)}
+.rv.zoom{transform:scale(.8)}
+.rv.unfold{transform:perspective(900px) rotateX(-28deg) translateY(30px);transform-origin:top center}
+.rv.in{opacity:1;transform:none}
+
 /* Gallery */
 .gal{columns:2 160px;column-gap:10px}
 .gal img{width:100%;margin-bottom:10px;cursor:zoom-in;border:2px solid #fff;box-shadow:0 2px 8px #0002}
@@ -80,20 +120,26 @@ footer .te{font:600 34px 'Noto Serif Telugu',serif;margin-top:10px}
 /* Music button */
 #music{position:fixed;right:16px;bottom:16px;z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--maroon);color:var(--gold2);font-size:20px;cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1!important;transform:none!important}#gate.open .door{transform:none!important;opacity:0}}
 </style>
 </head>
 <body>
 
 <!-- Tap-to-open screen. Browsers block autoplay, so music starts on this tap. -->
-<div id="gate">
-  <div class="to" id="toLine"></div>
-  <div>You are invited to the wedding of</div>
-  <h1 id="gateNames"></h1>
-  <button class="cta" id="openBtn">Open invitation</button>
+<div id="gate" data-anim="doors">
+  <div class="door l"></div><div class="door r"></div>
+  <div class="face">
+    <img class="gimg" id="gGan" alt="Lord Ganesha" hidden><div class="om" id="gOm">ॐ</div>
+    <div class="to" id="toLine"></div>
+    <div>You are invited to the wedding of</div>
+    <h1 id="gateNames"></h1>
+    <button class="cta" id="openBtn">Open invitation</button>
+  </div>
 </div>
 
+
 <header id="hero" class="dark">
+  <img class="gimg" id="hGan" alt="Lord Ganesha" hidden><div class="om" id="hOm">ॐ</div>
   <div class="gan" id="blessing"></div>
   <h1 id="h1"></h1><div class="amp">&amp;</div><h1 id="h2"></h1>
   <p id="heroDate"></p><p id="heroVenue"></p>
@@ -103,6 +149,36 @@ footer .te{font:600 34px 'Noto Serif Telugu',serif;margin-top:10px}
   <h2>The Couple</h2><div class="rule"></div>
   <p class="sub" id="coupleLine"></p>
   <div class="couple" id="couple"></div>
+</section>
+
+<section>
+  <div class="card">
+    <div class="kicker">With blessings of Beliginimatam Apparao (Late) - Hymavathi</div>
+    <h2>Wedding Invitation</h2>
+    <div class="te">వివాహ మహోత్సవ ఆహ్వాన శుభపత్రిక</div>
+    <p>We solicit the honour of your gracious presence with family &amp; friends on the auspicious occasion of the marriage of our Brother</p>
+    <div class="nm">Chi. Satheesh</div><div class="te">చి॥ సతీష్</div>
+    <div>with</div>
+    <div class="nm">Chi. Gow. Kum. Sho. Adithi</div><div class="te">చి॥గౌ॥కుం॥శో॥ అదితి</div>
+    <p>Elder Daughter of Smt &amp; Sri <b>Vanguri Uma - Upendar</b><br>Teldarupalli (Vi), Edulapuram Municipality, Khammam (Dist.)</p>
+    <hr>
+    <div class="nm" style="font-size:28px">Sumuhurtham</div>
+    <p><b>Friday, 4th December 2026 at 08:48 a.m.</b><br>(Hastha Nakshathram - Dhanussu Lagnam)</p>
+    <hr>
+    <div class="two">
+      <div><div class="nm" style="font-size:26px">Venue</div>
+        <b>Ramleela Function Hall,<br>Naidupeta, Chinnathanda</b><br>Khammam Rural (Mdl), Khammam (Dist.)
+        <div class="te">రామ్‌లీల ఫంక్షన్‌హాల్,<br>నాయుడుపేట, చిన్నతండ,<br>ఖమ్మం రూరల్ మం॥.</div></div>
+      <div><div class="nm" style="font-size:26px">Lunch</div>
+        <b>at 12:00 p.m.</b>
+        <div class="te">విందు : మధ్యాహ్నం గం॥ 12:00 ల నుండి</div></div>
+    </div>
+    <hr>
+    <div>Yours</div>
+    <div class="nm" style="font-size:26px">Smt &amp; Sri Beliginimatam Sravani - Sandeep</div>
+    <div class="te">శ్రీమతి &amp; శ్రీ బెలిగినిమఠం శ్రావణి - సందీప్</div>
+    <small>With best compliments from Near &amp; Dear</small>
+  </div>
 </section>
 
 <section class="dark"><div class="in">
@@ -142,20 +218,22 @@ footer .te{font:600 34px 'Noto Serif Telugu',serif;margin-top:10px}
    Put your files in the /images and /music folders
    ===================================================== */
 const CONFIG = {
-  groom: { name: "Satheesh", full: "Beligini Satheesh", parents: "Beligini Hymavathi & Apparao (Late)", photo: "images/groom.jpg" },
-  bride: { name: "Adithi",   full: "Vanguri Adithi",     parents: "Vanguri Uma & Upender",              photo: "images/bride.jpg" },
+  groom: { name: "Satheesh", full: "Beligini Satheesh", parents: "Beliginimatam Apparao (Late) - Hymavathi", photo: "images/groom.jpg" },
+  bride: { name: "Adithi",   full: "Vanguri Adithi",     parents: "Vanguri Uma - Upendar",              photo: "images/bride.jpg" },
   blessing: "|| Shree Ganeshay Namah ||",
   coupleLine: "Two families, many blessings, one timeless celebration.",
   weddingDate: "2026-12-04T08:48:00+05:30",   // used for countdown
   dateText: "Friday, December 4, 2026 · 8:48 AM",
-  venue: "Ramleela Function Hall, Peddathanda, Warangal Cross Road, Khammam Rural",
-  firstPageBg: "images/first-bg.png",         // FIRST PAGE background (shown faintly; change opacity .3 in CSS "#gate:after")
+  venue: "Ramleela Function Hall, Naidupeta, Chinnathanda, Khammam Rural",
+  ganeshaImage: "images/ganesha.png",         // Lord Ganesha photo (transparent PNG looks best). If missing, ॐ is shown
+  firstPageBg: "images/first-bg.png",         // FIRST PAGE background (shown faintly; change opacity in CSS ".door:before")
   heroImage: "images/hero.jpg",               // optional photo behind names + date (if missing, maroon is used)
-  music: "music/song.mp3",                    // your song (mp3)
+  openAnimation: "doors",                     // "doors" | "slideup" | "zoom" | "fade"
+  music: "music/songs.mp3",                    // your song (mp3)
   youtubeId: "",                              // e.g. "xJKwD24GJtw" (leave "" to hide)
   events: [
     { title: "Haldi",          when: "3 Dec 2026 · 10:30 AM onwards", venue: "Beligini Sandeep Sravani Enclave", map: "https://maps.app.goo.gl/EEeVL7UqzDFFjUW2A", img: "images/haldi.jpg" },
-    { title: "Telugu Wedding", when: "4 Dec 2026 · 8:48 AM",          venue: "Ramleela Function Hall, Peddathanda, Khammam Rural", map: "https://www.google.com/maps/search/?api=1&query=Ramleela+Function+Hall+Peddathanda+Khammam", img: "images/wedding.jpg" }
+    { title: "Telugu Wedding", when: "4 Dec 2026 · 8:48 AM",          venue: "Ramleela Function Hall, Naidupeta, Chinnathanda, Khammam Rural", map: "https://www.google.com/maps/search/?api=1&query=Ramleela+Function+Hall+Naidupeta+Chinnathanda+Khammam", img: "images/wedding.jpg" }
   ],
   gallery: [ "images/g1.jpg","images/g2.jpg","images/g3.jpg","images/g4.jpg","images/g5.jpg","images/g6.jpg" ]
 };
@@ -170,6 +248,7 @@ document.title = `${C.groom.name} & ${C.bride.name} – Wedding Invitation`;
 $("toLine").textContent = guest ? `Dear ${guest},` : "";
 $("gateNames").textContent = `${C.groom.name} & ${C.bride.name}`;
 document.documentElement.style.setProperty("--gate-bg", bg(C.firstPageBg));
+$("gate").dataset.anim = C.openAnimation || "doors";
 $("hero").style.setProperty("--hero", bg(C.heroImage));
 $("blessing").textContent = C.blessing;
 $("h1").textContent = C.groom.name; $("h2").textContent = C.bride.name;
@@ -205,10 +284,48 @@ tick(); setInterval(tick, 1000);
 const a = $("bgm"), mb = $("music");
 a.src = C.music;
 const setIcon = () => mb.textContent = a.paused ? "✕" : "♪";
-$("openBtn").onclick = () => { $("gate").classList.add("hide"); a.play().catch(() => {}); setIcon(); };
+$("openBtn").onclick = () => {
+  a.play().catch(() => {}); setIcon();
+  $("gate").classList.add("open");
+  window.playHero && window.playHero();
+  setTimeout(() => $("gate").classList.add("hide"), 1500);
+};
 mb.onclick = () => { a.paused ? a.play().catch(() => {}) : a.pause(); setIcon(); };
 a.addEventListener("play", setIcon); a.addEventListener("pause", setIcon); setIcon();
 
+
+/* Lord Ganesha (first page + names screen) */
+[["gGan","gOm"],["hGan","hOm"]].forEach(([i,o]) => {
+  const im = $(i), om = $(o);
+  im.onload = () => { im.hidden = false; om.hidden = true; };
+  im.src = C.ganeshaImage;
+});
+
+/* Scroll animations */
+(function () {
+  const add = (sel, cls, stagger) => document.querySelectorAll(sel).forEach((el, i) => {
+    el.classList.add("rv", cls);
+    if (stagger) el.style.transitionDelay = (i % 4) * stagger + "ms";
+  });
+  add("section h2, section .rule, section .sub", "up");
+  add(".person:nth-child(1)", "left");
+  add(".person:nth-child(2)", "right");
+  add(".card", "unfold");
+  add("#cd div", "zoom", 150);
+  add(".ev", "up", 160);
+  add(".gal img", "zoom", 120);
+  add("#videoSec .video", "zoom");
+  add("footer div", "up", 200);
+  const io = new IntersectionObserver((es) => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+  /* names screen: staggered entrance when the card opens */
+  const hero = [...document.querySelectorAll("#hero>*")];
+  hero.forEach((el, i) => { el.classList.add("rv", "up"); el.style.transitionDelay = (700 + i * 180) + "ms"; });
+  window.playHero = () => hero.forEach(el => el.classList.add("in"));
+})();
 </script>
 </body>
 </html>
