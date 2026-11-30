@@ -145,7 +145,8 @@ const CONFIG = {
   weddingDate: "2026-12-04T08:48:00+05:30",   // used for countdown
   dateText: "Friday, December 4, 2026 · 8:48 AM",
   venue: "Ramleela Function Hall, Peddathanda, Warangal Cross Road, Khammam Rural",
-  heroImage: "images/hero.jpg",
+  firstPageBg: "images/first-bg.jpg",         // FIRST PAGE (tap-to-open screen) background
+  heroImage: "images/hero.jpg",               // second screen (names + date) background
   music: "music/song.mp3",                    // your song (mp3)
   youtubeId: "",                              // e.g. "xJKwD24GJtw" (leave "" to hide)
   events: [
@@ -164,7 +165,7 @@ const bg = u => `url("${u}")`;
 document.title = `${C.groom.name} & ${C.bride.name} – Wedding Invitation`;
 $("toLine").textContent = guest ? `Dear ${guest},` : "";
 $("gateNames").textContent = `${C.groom.name} & ${C.bride.name}`;
-$("gate").style.backgroundImage = bg(C.heroImage);
+$("gate").style.backgroundImage = `linear-gradient(rgba(40,5,12,.55),rgba(40,5,12,.55)),${bg(C.firstPageBg)}`;
 $("hero").style.setProperty("--hero", bg(C.heroImage));
 $("blessing").textContent = C.blessing;
 $("h1").textContent = C.groom.name; $("h2").textContent = C.bride.name;
