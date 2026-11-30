@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satheesh & Adithi – Wedding Invitation</title>
+<meta property="og:title" content="Satheesh & Adithi – Wedding Invitation">
+<meta property="og:image" content="Images/hero.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Lora:ital@0;1&family=Noto+Serif+Telugu:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#5a1020;--maroon2:#3b0a15;--gold:#c9a24b;--gold2:#e8cf8f;--ivory:#fbf4e4;--ink:#2a1a1a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:'Lora',Georgia,serif;background:var(--ivory);color:var(--ink);line-height:1.7;overflow-x:hidden}
+h1,h2,h3{font-family:'Marcellus',Georgia,serif;font-weight:400}
+img{max-width:100%;display:block}
+section{padding:72px 22px;max-width:980px;margin:auto;text-align:center}
+.dark{background:var(--maroon);color:var(--ivory);max-width:none}
+.dark>.in{max-width:980px;margin:auto}
+h2{font-size:clamp(28px,6vw,42px);color:var(--maroon);margin-bottom:8px}
+.dark h2{color:var(--gold2)}
+.sub{font-style:italic;opacity:.8;margin-bottom:40px}
+.rule{width:120px;height:1px;background:var(--gold);margin:18px auto;position:relative}
+.rule:after{content:"❖";position:absolute;left:50%;top:-11px;transform:translateX(-50%);background:var(--ivory);color:var(--gold);padding:0 8px;font-size:14px}
+.dark .rule:after{background:var(--maroon)}
+
+/* Gate (tap to open + start music) */
+#gate{position:fixed;inset:0;z-index:50;color:var(--maroon);text-align:center;perspective:1600px;overflow:hidden;--w:min(90vw,68vh)}
+#gate.hide{visibility:hidden}
+.door{position:absolute;top:0;bottom:0;width:50%;background:var(--ivory);transition:transform 1.4s cubic-bezier(.7,0,.2,1);backface-visibility:hidden}
+.door:before{content:"";position:absolute;inset:0;background:var(--gate-bg) no-repeat;background-size:var(--w) auto;opacity:.28}
+.door.l{left:0;transform-origin:left center;border-right:1px solid var(--gold);box-shadow:inset -14px 0 0 -13px var(--gold)}
+.door.r{right:0;transform-origin:right center;border-left:1px solid var(--gold)}
+.door.l:before{background-position:calc(50vw - var(--w)/2) center}
+.door.r:before{background-position:calc(0px - var(--w)/2) center}
+#gate .face{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;transition:opacity .5s}
+#gate .face:before{content:"";position:absolute;inset:14px;border:1px solid var(--gold);pointer-events:none}
+#gate.open .face{opacity:0}
+/* opening styles — choose with CONFIG.openAnimation */
+#gate.open[data-anim="doors"] .door.l{transform:rotateY(-105deg)}
+#gate.open[data-anim="doors"] .door.r{transform:rotateY(105deg)}
+#gate[data-anim="slideup"],#gate[data-anim="zoom"],#gate[data-anim="fade"]{transition:transform 1.3s cubic-bezier(.7,0,.2,1),opacity 1.3s}
+#gate.open[data-anim="slideup"]{transform:translateY(-100%)}
+#gate.open[data-anim="zoom"]{transform:scale(1.6);opacity:0}
+#gate.open[data-anim="fade"]{opacity:0}
+#gate .to{color:#8a6a1f;font-style:italic;margin-bottom:6px}
+#gate h1{font-size:clamp(34px,9vw,64px);line-height:1.15;margin:10px 0 26px}
+button.cta{font:inherit;background:var(--gold);color:var(--maroon2);border:0;padding:13px 34px;font-size:17px;cursor:pointer;letter-spacing:.04em}
+button.cta:hover,button.cta:focus-visible{background:var(--gold2)}
+
+/* Hero */
+#hero{position:relative;min-height:100svh;max-width:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;color:#fff;background:linear-gradient(transparent 30%,rgba(40,5,12,.85)),var(--hero,none) center/cover,var(--maroon);padding-bottom:60px;overflow:hidden}
+#hero:before{content:"";position:absolute;inset:0 0 38% 0;background:var(--gate-bg) center 40%/contain no-repeat;opacity:.4;pointer-events:none}
+#hero>*{position:relative}
+#hero .gan{color:var(--gold2);letter-spacing:.2em;font-size:14px;margin-bottom:12px}
+#hero h1{font-size:clamp(46px,12vw,110px);line-height:1}
+#hero .amp{font-family:'Marcellus';color:var(--gold2);font-size:clamp(28px,6vw,48px);margin:6px 0}
+#hero p{margin-top:18px;font-size:18px}
+
+/* Couple */
+.couple{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.person .ph{aspect-ratio:3/4;border-radius:200px 200px 8px 8px;border:3px solid var(--gold);background:var(--maroon) center/cover;margin-bottom:16px}
+.person h3{font-size:24px;color:var(--maroon)}
+.person small{display:block;opacity:.75}
+@media(max-width:560px){.couple{gap:14px}.person h3{font-size:18px}}
+
+/* Countdown */
+.cd{display:flex;justify-content:center;gap:14px;margin-top:10px}
+.cd div{border:1px solid var(--gold);min-width:70px;padding:12px 6px}
+.cd b{display:block;font:400 32px 'Marcellus'}
+.cd span{font-size:13px;opacity:.8}
+
+/* Events */
+.events{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.ev{background:#fff;border:1px solid var(--gold2);padding:28px 18px}
+.ev .ic{width:84px;height:84px;margin:0 auto 12px;border-radius:50%;background:var(--maroon) center/cover;border:2px solid var(--gold)}
+.ev h3{color:var(--maroon);font-size:22px}
+.ev .t{color:#8a6a1f;margin:4px 0}
+.ev a{display:inline-block;margin-top:10px;color:var(--maroon);border-bottom:1px solid var(--gold);text-decoration:none}
+
+
+/* Card details (from the printed card) */
+.card{max-width:760px;margin:auto;background:#fffaf0;border:2px solid var(--maroon);outline:1px solid var(--gold);outline-offset:-8px;padding:44px 26px;color:var(--maroon)}
+.card .kicker{font-size:14px;letter-spacing:.12em;opacity:.8}
+.card h2{margin:6px 0 14px}
+.card .nm{font:400 clamp(30px,7vw,44px) 'Marcellus',serif;margin:2px 0}
+.card .te{font-family:'Noto Serif Telugu',serif;font-weight:600;line-height:1.9;margin:4px 0}
+.card hr{border:0;border-top:1px solid var(--gold);margin:22px 0}
+.card .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card b{font-weight:600}
+@media(max-width:560px){.card .two{grid-template-columns:1fr}}
+
+
+/* Ganesha */
+.gimg[hidden],.om[hidden]{display:none!important}
+.gimg{mix-blend-mode:multiply;object-fit:contain;width:clamp(110px,26vw,170px);height:auto;margin:0 auto 10px;filter:drop-shadow(0 4px 10px #0003)}
+.om{font:400 clamp(54px,14vw,84px)/1 'Noto Serif Telugu',serif;color:var(--gold);margin-bottom:6px}
+#hero .gimg{width:clamp(90px,20vw,130px);height:clamp(90px,20vw,130px);mix-blend-mode:normal;border-radius:50%;background:var(--ivory);padding:6px;border:2px solid var(--gold)}
+#hero .om{font-size:clamp(44px,10vw,64px)}
+/* Scroll animations */
+.rv{opacity:0;transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.up{transform:translateY(46px)}
+.rv.left{transform:translateX(-70px)}
+.rv.right{transform:translateX(70px)}
+.rv.zoom{transform:scale(.8)}
+.rv.unfold{transform:perspective(900px) rotateX(-28deg) translateY(30px);transform-origin:top center}
+.rv.in{opacity:1;transform:none}
+
+/* Gallery */
+.gal{columns:2 160px;column-gap:10px}
+.gal img{width:100%;margin-bottom:10px;cursor:zoom-in;border:2px solid #fff;box-shadow:0 2px 8px #0002}
+#lb{position:fixed;inset:0;background:#000d;z-index:60;display:none;align-items:center;justify-content:center}
+#lb.on{display:flex}
+#lb img{max-height:92vh;max-width:94vw}
+
+footer{background:var(--maroon2);color:var(--gold2);text-align:center;padding:50px 20px 90px}
+footer .te{font:600 34px 'Noto Serif Telugu',serif;margin-top:10px}
+
+#auto{position:fixed;right:16px;bottom:72px;z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--maroon);color:var(--gold2);font-size:20px;cursor:pointer;display:none}
+#auto.on{display:block}
+/* Music button */
+#music{position:fixed;right:16px;bottom:16px;z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--maroon);color:var(--gold2);font-size:20px;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.rv{opacity:1!important;transform:none!important}#gate.open .door{transform:none!important;opacity:0}}
+</style>
+</head>
+<body>
+
+<!-- Tap-to-open screen. Browsers block autoplay, so music starts on this tap. -->
+<div id="gate" data-anim="doors">
+  <div class="door l"></div><div class="door r"></div>
+  <div class="face">
+    <img class="gimg" id="gGan" alt="Lord Ganesha" hidden><div class="om" id="gOm">ॐ</div>
+    <div class="to" id="toLine"></div>
+    <div>You are invited to the wedding of</div>
+    <h1 id="gateNames"></h1>
+    <button class="cta" id="openBtn">Open invitation</button>
+  </div>
+</div>
+
+
+<header id="hero" class="dark">
+  <img class="gimg" id="hGan" alt="Lord Ganesha" hidden><div class="om" id="hOm">ॐ</div>
+  <div class="gan" id="blessing"></div>
+  <h1 id="h1"></h1><div class="amp">&amp;</div><h1 id="h2"></h1>
+  <p id="heroDate"></p><p id="heroVenue"></p>
+</header>
+
+<section>
+  <h2>The Couple</h2><div class="rule"></div>
+  <p class="sub" id="coupleLine"></p>
+  <div class="couple" id="couple"></div>
+</section>
+
+<section>
+  <div class="card">
+    <div class="kicker">With blessings of Beliginimatam Apparao (Late) - Hymavathi</div>
+    <h2>Wedding Invitation</h2>
+    <div class="te">వివాహ మహోత్సవ ఆహ్వాన శుభపత్రిక</div>
+    <p>We solicit the honour of your gracious presence with family &amp; friends on the auspicious occasion of the marriage of our Brother</p>
+    <div class="nm">Chi. Satheesh</div><div class="te">చి॥ సతీష్</div>
+    <div>with</div>
+    <div class="nm">Chi. Gow. Kum. Sho. Adithi</div><div class="te">చి॥గౌ॥కుం॥శో॥ అదితి</div>
+    <p>Elder Daughter of Smt &amp; Sri <b>Vanguri Uma - Upendar</b><br>Teldarupalli (Vi), Edulapuram Municipality, Khammam (Dist.)</p>
+    <hr>
+    <div class="nm" style="font-size:28px">Sumuhurtham</div>
+    <p><b>Friday, 4th December 2026 at 08:48 a.m.</b><br>(Hastha Nakshathram - Dhanussu Lagnam)</p>
+    <hr>
+    <div class="two">
+      <div><div class="nm" style="font-size:26px">Venue</div>
+        <b>Ramleela Function Hall,<br>Naidupeta, Chinnathanda</b><br>Khammam Rural (Mdl), Khammam (Dist.)
+        <div class="te">రామ్‌లీల ఫంక్షన్‌హాల్,<br>నాయుడుపేట, చిన్నతండ,<br>ఖమ్మం రూరల్ మం॥.</div></div>
+      <div><div class="nm" style="font-size:26px">Lunch</div>
+        <b>at 12:00 p.m.</b>
+        <div class="te">విందు : మధ్యాహ్నం గం॥ 12:00 ల నుండి</div></div>
+    </div>
+    <hr>
+    <div>Yours</div>
+    <div class="nm" style="font-size:26px">Smt &amp; Sri Beliginimatam Sravani - Sandeep</div>
+    <div class="te">శ్రీమతి &amp; శ్రీ బెలిగినిమఠం శ్రావణి - సందీప్</div>
+    <small>With best compliments from Near &amp; Dear</small>
+  </div>
+</section>
+
+<section class="dark"><div class="in">
+  <h2>Counting down to the big day</h2><div class="rule"></div>
+  <div class="cd" id="cd"></div>
+</div></section>
+
+<section>
+  <h2>The Wedding Journey</h2><div class="rule"></div>
+  <p class="sub">Walk with us, function to function.</p>
+  <div class="events" id="events"></div>
+</section>
+
+<section class="dark" id="gallerySec"><div class="in">
+  <h2>Before the Vows</h2><div class="rule"></div>
+  <p class="sub">Little moments from the years that brought us here.</p>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section id="videoSec" hidden>
+  <h2>Our Story</h2><div class="rule"></div>
+  <iframe class="video" id="yt" allowfullscreen loading="lazy" title="Wedding video"></iframe>
+</section>
+
+<footer>
+  <div>We await your gracious presence and your blessings</div>
+  <div class="te">శుభమస్తు</div>
+</footer>
+
+<button id="auto" aria-label="Auto scroll on/off" title="Auto scroll on/off">⇣</button>
+<button id="music" aria-label="Toggle music" title="Music on/off">♪</button>
+<audio id="bgm" loop preload="auto"></audio>
+<div id="lb"><img alt=""></div>
+
+<script>
+/* =====================================================
+   EDIT THIS BLOCK ONLY — everything else updates itself
+   Put your files in the /images and /music folders
+   ===================================================== */
+const CONFIG = {
+  groom: { name: "Satheesh", full: "Beligini Satheesh", parents: "Beliginimatam Apparao (Late) - Hymavathi", photo: "Images/groom.jpg" },
+  bride: { name: "Adithi",   full: "Vanguri Adithi",     parents: "Vanguri Uma - Upendar",              photo: "Images/bride.jpg" },
+  blessing: "|| Shree Ganeshay Namah ||",
+  coupleLine: "Two families, many blessings, one timeless celebration.",
+  weddingDate: "2026-12-04T08:48:00+05:30",   // used for countdown
+  dateText: "Friday, December 4, 2026 · 8:48 AM",
+  venue: "Ramleela Function Hall, Naidupeta, Chinnathanda, Khammam Rural",
+  ganeshaImage: "Images/ganesha.png.png",         // Lord Ganesha photo (transparent PNG looks best). If missing, ॐ is shown
+  firstPageBg: "Images/first-bg.png",         // FIRST PAGE background (shown faintly; change opacity in CSS ".door:before")
+  heroImage: "Images/hero.jpg",               // optional photo behind names + date (if missing, maroon is used)
+  autoScroll: true,                           // slow auto-scroll after opening (guest can stop it by touching the screen)
+  autoScrollSpeed: 60,                        // pixels per second — lower = slower
+  openAnimation: "doors",                     // "doors" | "slideup" | "zoom" | "fade"
+  music: "Music/songs.mp3",                    // your song (mp3)
+  youtubeId: "",                              // e.g. "xJKwD24GJtw" (leave "" to hide)
+  events: [
+    { title: "Haldi",          when: "3 Dec 2026 · 10:30 AM onwards", venue: "Beligini Sandeep Sravani Enclave", map: "https://maps.app.goo.gl/EEeVL7UqzDFFjUW2A", img: "Images/Haldi.jpg" },
+    { title: "Telugu Wedding", when: "4 Dec 2026 · 8:48 AM",          venue: "Ramleela Function Hall, Naidupeta, Chinnathanda, Khammam Rural", map: "https://www.google.com/maps/search/?api=1&query=Ramleela+Function+Hall+Naidupeta+Chinnathanda+Khammam", img: "Images/wedding.jpg" }
+  ],
+  gallery: [ "Images/g1.jpg","Images/g2.jpg","Images/g3.jpg","Images/g4.jpg","Images/g5.jpg","Images/g6.jpg" ]
+};
+/* ===================================================== */
+
+const $ = id => document.getElementById(id);
+const C = CONFIG;
+const guest = new URLSearchParams(location.search).get("to") || "";
+const bg = u => `url('${u}')`;
+
+document.title = `${C.groom.name} & ${C.bride.name} – Wedding Invitation`;
+$("toLine").textContent = guest ? `Dear ${guest},` : "";
+$("gateNames").textContent = `${C.groom.name} & ${C.bride.name}`;
+document.documentElement.style.setProperty("--gate-bg", bg(C.firstPageBg));
+$("gate").dataset.anim = C.openAnimation || "doors";
+$("hero").style.setProperty("--hero", bg(C.heroImage));
+$("blessing").textContent = C.blessing;
+$("h1").textContent = C.groom.name; $("h2").textContent = C.bride.name;
+$("heroDate").textContent = C.dateText; $("heroVenue").textContent = C.venue;
+$("coupleLine").textContent = C.coupleLine;
+
+$("couple").innerHTML = [C.groom, C.bride].map((p, i) => `
+  <div class="person"><div class="ph" style="background-image:${bg(p.photo)}"></div>
+  <h3>${p.full}</h3><small>${i ? "Daughter" : "Son"} of<br>${p.parents}</small></div>`).join("");
+
+$("events").innerHTML = C.events.map(e => `
+  <div class="ev"><div class="ic" style="background-image:${bg(e.img)}"></div>
+  <h3>${e.title}</h3><div class="t">${e.when}</div><div>${e.venue}</div>
+  <a href="${e.map}" target="_blank" rel="noopener">View map</a></div>`).join("");
+
+$("gal").innerHTML = C.gallery.map(src => `<img src="${src}" alt="Photo of the couple" loading="lazy" onerror="this.remove()">`).join("");
+$("gal").addEventListener("click", e => { if (e.target.tagName === "IMG") { $("lb").firstElementChild.src = e.target.src; $("lb").classList.add("on"); } });
+$("lb").onclick = () => $("lb").classList.remove("on");
+
+if (C.youtubeId) { $("yt").src = `https://www.youtube.com/embed/${C.youtubeId}?rel=0&modestbranding=1`; $("videoSec").hidden = false; }
+
+/* Countdown */
+function tick() {
+  let d = Math.max(0, new Date(C.weddingDate) - new Date()) / 1000;
+  const v = [["Days", 86400], ["Hours", 3600], ["Minutes", 60], ["Seconds", 1]].map(([l, s]) => {
+    const n = Math.floor(d / s); d -= n * s; return `<div><b>${String(n).padStart(2, "0")}</b><span>${l}</span></div>`;
+  });
+  $("cd").innerHTML = v.join("");
+}
+tick(); setInterval(tick, 1000);
+
+/* Music — tries several file names, and shows what went wrong when the link has ?debug=1 */
+const a = $("bgm"), mb = $("music");
+const SONGS = [...new Set([].concat(C.music, ["Music/songs.mp3","Music/song.mp3","Music/Songs.mp3","Music/Song.mp3","music/songs.mp3","music/song.mp3","songs.mp3","song.mp3"]))];
+let si = 0, wantPlay = false;
+const DEBUG = new URLSearchParams(location.search).has("debug");
+function note(t) {
+  if (!DEBUG) return;
+  let n = document.getElementById("dbg");
+  if (!n) { n = document.createElement("div"); n.id = "dbg"; n.style.cssText = "position:fixed;left:8px;right:8px;bottom:70px;z-index:99;background:#000c;color:#fff;font:13px/1.4 monospace;padding:8px;border-radius:6px"; document.body.appendChild(n); }
+  n.textContent = t;
+}
+const setIcon = () => mb.textContent = a.paused ? "✕" : "♪";
+const play = () => a.play().then(setIcon).catch(e => { note("play() blocked/failed: " + e.name + " – " + a.src); setIcon(); });
+a.addEventListener("error", () => {
+  note("Cannot load: " + SONGS[si]);
+  if (++si < SONGS.length) { a.src = SONGS[si]; a.load(); if (wantPlay) play(); }
+  else note("Music file not found. Tried: " + SONGS.join(", "));
+});
+a.addEventListener("canplay", () => note("Music loaded: " + SONGS[si]));
+a.src = SONGS[0];
+$("openBtn").onclick = () => {
+  wantPlay = true; play();
+  $("gate").classList.add("open");
+  window.playHero && window.playHero();
+  window.beginAutoScroll && window.beginAutoScroll();
+  setTimeout(() => $("gate").classList.add("hide"), 1500);
+};
+mb.onclick = () => { if (a.paused) { wantPlay = true; play(); } else { wantPlay = false; a.pause(); } setIcon(); };
+a.addEventListener("play", setIcon); a.addEventListener("pause", setIcon); setIcon();
+
+/* Image checker: open the site with ?debug=1 to see which photos are found */
+if (DEBUG) {
+  const list = [["Groom", C.groom.photo], ["Bride", C.bride.photo], ["Ganesha", C.ganeshaImage], ["First page bg", C.firstPageBg], ["Names screen bg", C.heroImage]]
+    .concat(C.events.map(e => ["Event: " + e.title, e.img]))
+    .concat(C.gallery.map((g, i) => ["Gallery " + (i + 1), g]));
+  const box = document.createElement("div");
+  box.style.cssText = "position:fixed;top:8px;left:8px;right:8px;max-height:60vh;overflow:auto;z-index:99;background:#000d;color:#fff;font:12px/1.5 monospace;padding:8px;border-radius:6px";
+  box.innerHTML = "<b>Image check</b> (tap to close)<br>";
+  box.onclick = () => box.remove();
+  document.body.appendChild(box);
+  list.forEach(([label, path]) => {
+    const row = document.createElement("div"); row.textContent = "… " + label + " → " + path; box.appendChild(row);
+    const t = new Image();
+    t.onload = () => { row.textContent = "OK   " + label + " → " + path; row.style.color = "#8f8"; };
+    t.onerror = () => { row.textContent = "MISSING  " + label + " → " + path; row.style.color = "#f88"; };
+    t.src = path;
+  });
+}
+
+/* Slow auto-scroll after opening */
+(function () {
+  const btn = $("auto");
+  const speed = C.autoScrollSpeed || 35;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let running = false, last = 0, pos = 0;
+  function frame(t) {
+    if (!running) return;
+    const dt = Math.min((t - last) / 1000, 0.1); last = t;
+    pos += speed * dt;
+    window.scrollTo({ top: pos, behavior: "instant" });
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (pos >= max - 1) return stop();
+    requestAnimationFrame(frame);
+  }
+  function start() {
+    if (running) return;
+    pos = window.scrollY; running = true; last = performance.now();
+    btn.textContent = "❚❚"; requestAnimationFrame(frame);
+  }
+  function stop() { running = false; btn.textContent = "⇣"; }
+  ["wheel", "touchstart", "mousedown", "keydown"].forEach(ev => addEventListener(ev, e => { if (e.target !== btn) stop(); }, { passive: true }));
+  btn.onclick = () => running ? stop() : start();
+  window.beginAutoScroll = () => {
+    if (C.autoScroll === false || reduce) return;
+    btn.classList.add("on");
+    setTimeout(start, 3000);
+  };
+})();
+
+/* Lord Ganesha (first page + names screen) — tries several file names */
+const GAN_FILES = [].concat(C.ganeshaImage, ["Images/ganesha.png","Images/ganesha.jpg","Images/ganesha.jpeg","Images/Ganesha.png","Images/Ganesha.jpg","Images/Ganesha.jpeg","images/ganesha.png","images/ganesha.jpg","ganesha.png","ganesha.jpg"]);
+[["gGan","gOm"],["hGan","hOm"]].forEach(([i,o]) => {
+  const im = $(i), om = $(o); let k = 0;
+  im.onload = () => { im.hidden = false; om.hidden = true; };
+  im.onerror = () => { if (++k < GAN_FILES.length) im.src = GAN_FILES[k]; else im.remove(); };
+  im.src = GAN_FILES[0];
+});
+
+/* Scroll animations */
+(function () {
+  const add = (sel, cls, stagger) => document.querySelectorAll(sel).forEach((el, i) => {
+    el.classList.add("rv", cls);
+    if (stagger) el.style.transitionDelay = (i % 4) * stagger + "ms";
+  });
+  add("section h2, section .rule, section .sub", "up");
+  add(".person:nth-child(1)", "left");
+  add(".person:nth-child(2)", "right");
+  add(".card", "unfold");
+  add("#cd div", "zoom", 150);
+  add(".ev", "up", 160);
+  add(".gal img", "zoom", 120);
+  add("#videoSec .video", "zoom");
+  add("footer div", "up", 200);
+  const io = new IntersectionObserver((es) => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+  }), { threshold: 0.15 });
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+
+  /* names screen: staggered entrance when the card opens */
+  const hero = [...document.querySelectorAll("#hero>*")];
+  hero.forEach((el, i) => { el.classList.add("rv", "up"); el.style.transitionDelay = (700 + i * 180) + "ms"; });
+  window.playHero = () => hero.forEach(el => el.classList.add("in"));
+})();
+</script>
+</body>
+</html>
