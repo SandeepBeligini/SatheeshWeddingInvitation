@@ -27,16 +27,20 @@ h2{font-size:clamp(28px,6vw,42px);color:var(--maroon);margin-bottom:8px}
 .dark .rule:after{background:var(--maroon)}
 
 /* Gate (tap to open + start music) */
-#gate{position:fixed;inset:0;z-index:50;background:var(--maroon2) center/cover;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ivory);text-align:center;padding:24px;transition:opacity .8s,visibility .8s}
+#gate{position:fixed;inset:0;z-index:50;background:var(--ivory);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--maroon);text-align:center;padding:24px;transition:opacity .8s,visibility .8s;overflow:hidden}
 #gate.hide{opacity:0;visibility:hidden}
-#gate:before{content:"";position:absolute;inset:14px;border:1px solid var(--gold);pointer-events:none}
-#gate .to{color:var(--gold2);font-style:italic;margin-bottom:6px}
+#gate:before{content:"";position:absolute;inset:14px;border:1px solid var(--gold);pointer-events:none;z-index:2}
+#gate:after{content:"";position:absolute;inset:0;background:var(--gate-bg) center/contain no-repeat;opacity:.28;pointer-events:none}
+#gate>*{position:relative;z-index:1}
+#gate .to{color:#8a6a1f;font-style:italic;margin-bottom:6px}
 #gate h1{font-size:clamp(34px,9vw,64px);line-height:1.15;margin:10px 0 26px}
 button.cta{font:inherit;background:var(--gold);color:var(--maroon2);border:0;padding:13px 34px;font-size:17px;cursor:pointer;letter-spacing:.04em}
 button.cta:hover,button.cta:focus-visible{background:var(--gold2)}
 
 /* Hero */
-#hero{min-height:100svh;max-width:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;color:#fff;background:linear-gradient(transparent 30%,rgba(40,5,12,.85)),var(--hero,var(--maroon)) center/cover;padding-bottom:60px}
+#hero{position:relative;min-height:100svh;max-width:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;color:#fff;background:linear-gradient(transparent 30%,rgba(40,5,12,.85)),var(--hero,none) center/cover,var(--maroon);padding-bottom:60px;overflow:hidden}
+#hero:before{content:"";position:absolute;inset:0 0 38% 0;background:var(--gate-bg) center 40%/contain no-repeat;opacity:.4;pointer-events:none}
+#hero>*{position:relative}
 #hero .gan{color:var(--gold2);letter-spacing:.2em;font-size:14px;margin-bottom:12px}
 #hero h1{font-size:clamp(46px,12vw,110px);line-height:1}
 #hero .amp{font-family:'Marcellus';color:var(--gold2);font-size:clamp(28px,6vw,48px);margin:6px 0}
@@ -145,8 +149,8 @@ const CONFIG = {
   weddingDate: "2026-12-04T08:48:00+05:30",   // used for countdown
   dateText: "Friday, December 4, 2026 · 8:48 AM",
   venue: "Ramleela Function Hall, Peddathanda, Warangal Cross Road, Khammam Rural",
-  firstPageBg: "images/first-bg.jpg",         // FIRST PAGE (tap-to-open screen) background
-  heroImage: "images/hero.jpg",               // second screen (names + date) background
+  firstPageBg: "images/first-bg.png",         // FIRST PAGE background (shown faintly; change opacity .3 in CSS "#gate:after")
+  heroImage: "images/hero.jpg",               // optional photo behind names + date (if missing, maroon is used)
   music: "music/song.mp3",                    // your song (mp3)
   youtubeId: "",                              // e.g. "xJKwD24GJtw" (leave "" to hide)
   events: [
@@ -165,7 +169,7 @@ const bg = u => `url("${u}")`;
 document.title = `${C.groom.name} & ${C.bride.name} – Wedding Invitation`;
 $("toLine").textContent = guest ? `Dear ${guest},` : "";
 $("gateNames").textContent = `${C.groom.name} & ${C.bride.name}`;
-$("gate").style.backgroundImage = `linear-gradient(rgba(40,5,12,.55),rgba(40,5,12,.55)),${bg(C.firstPageBg)}`;
+document.documentElement.style.setProperty("--gate-bg", bg(C.firstPageBg));
 $("hero").style.setProperty("--hero", bg(C.heroImage));
 $("blessing").textContent = C.blessing;
 $("h1").textContent = C.groom.name; $("h2").textContent = C.bride.name;
