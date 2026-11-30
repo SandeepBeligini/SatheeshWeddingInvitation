@@ -94,9 +94,10 @@ button.cta:hover,button.cta:focus-visible{background:var(--gold2)}
 
 
 /* Ganesha */
-.gimg{width:clamp(110px,26vw,170px);height:auto;margin:0 auto 10px;filter:drop-shadow(0 4px 10px #0003)}
+.gimg[hidden],.om[hidden]{display:none!important}
+.gimg{mix-blend-mode:multiply;object-fit:contain;width:clamp(110px,26vw,170px);height:auto;margin:0 auto 10px;filter:drop-shadow(0 4px 10px #0003)}
 .om{font:400 clamp(54px,14vw,84px)/1 'Noto Serif Telugu',serif;color:var(--gold);margin-bottom:6px}
-#hero .gimg{width:clamp(90px,20vw,130px)}
+#hero .gimg{width:clamp(90px,20vw,130px);height:clamp(90px,20vw,130px);mix-blend-mode:normal;border-radius:50%;background:var(--ivory);padding:6px;border:2px solid var(--gold)}
 #hero .om{font-size:clamp(44px,10vw,64px)}
 /* Scroll animations */
 .rv{opacity:0;transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.2,1)}
@@ -280,25 +281,42 @@ function tick() {
 }
 tick(); setInterval(tick, 1000);
 
-/* Music */
+/* Music — tries several file names, and shows what went wrong when the link has ?debug=1 */
 const a = $("bgm"), mb = $("music");
-a.src = C.music;
+const SONGS = [...new Set([].concat(C.music, ["music/songs.mp3","music/song.mp3","songs.mp3","song.mp3"]))];
+let si = 0, wantPlay = false;
+const DEBUG = new URLSearchParams(location.search).has("debug");
+function note(t) {
+  if (!DEBUG) return;
+  let n = document.getElementById("dbg");
+  if (!n) { n = document.createElement("div"); n.id = "dbg"; n.style.cssText = "position:fixed;left:8px;right:8px;bottom:70px;z-index:99;background:#000c;color:#fff;font:13px/1.4 monospace;padding:8px;border-radius:6px"; document.body.appendChild(n); }
+  n.textContent = t;
+}
 const setIcon = () => mb.textContent = a.paused ? "✕" : "♪";
+const play = () => a.play().then(setIcon).catch(e => { note("play() blocked/failed: " + e.name + " – " + a.src); setIcon(); });
+a.addEventListener("error", () => {
+  note("Cannot load: " + SONGS[si]);
+  if (++si < SONGS.length) { a.src = SONGS[si]; a.load(); if (wantPlay) play(); }
+  else note("Music file not found. Tried: " + SONGS.join(", "));
+});
+a.addEventListener("canplay", () => note("Music loaded: " + SONGS[si]));
+a.src = SONGS[0];
 $("openBtn").onclick = () => {
-  a.play().catch(() => {}); setIcon();
+  wantPlay = true; play();
   $("gate").classList.add("open");
   window.playHero && window.playHero();
   setTimeout(() => $("gate").classList.add("hide"), 1500);
 };
-mb.onclick = () => { a.paused ? a.play().catch(() => {}) : a.pause(); setIcon(); };
+mb.onclick = () => { if (a.paused) { wantPlay = true; play(); } else { wantPlay = false; a.pause(); } setIcon(); };
 a.addEventListener("play", setIcon); a.addEventListener("pause", setIcon); setIcon();
 
-
-/* Lord Ganesha (first page + names screen) */
+/* Lord Ganesha (first page + names screen) — tries several file names */
+const GAN_FILES = [].concat(C.ganeshaImage, ["images/ganesha.png","images/ganesha.jpg","images/ganesha.jpeg","images/Ganesha.png","images/Ganesha.jpg","ganesha.png","ganesha.jpg"]);
 [["gGan","gOm"],["hGan","hOm"]].forEach(([i,o]) => {
-  const im = $(i), om = $(o);
+  const im = $(i), om = $(o); let k = 0;
   im.onload = () => { im.hidden = false; om.hidden = true; };
-  im.src = C.ganeshaImage;
+  im.onerror = () => { if (++k < GAN_FILES.length) im.src = GAN_FILES[k]; else im.remove(); };
+  im.src = GAN_FILES[0];
 });
 
 /* Scroll animations */
