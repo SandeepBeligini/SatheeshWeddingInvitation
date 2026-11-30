@@ -170,6 +170,193 @@ footer .te{font:600 34px 'Noto Serif Telugu',serif;margin-top:10px}
     <hr>
     <div class="two">
       <div><div class="nm" style="font-size:26px">Venue</div>
+        <b>Ramleela Function Hall,<br>Naidupeta, Chinnathanda</b><br>Khammam Rural (Mdl), Khammam (Dist.)
+        <div class="te">రామ్‌లీల ఫంక్షన్‌హాల్,<br>నాయుడుపేట, చిన్నతండ,<br>ఖమ్మం రూరల్ మం॥.</div></div>
+      <div><div class="nm" style="font-size:26px">Lunch</div>
+        <b>at 12:00 p.m.</b>
+        <div class="te">విందు : మధ్యాహ్నం గం॥ 12:00 ల నుండి</div></div>
+    </div>
+    <hr>
+    <div>Yours</div>
+    <div class="nm" style="font-size:26px">Smt &amp; Sri Beliginimatam Sravani - Sandeep</div>
+    <div class="te">శ్రీమతి &amp; శ్రీ బెలిగినిమఠం శ్రావణి - సందీప్</div>
+    <small>With best compliments from Near &amp; Dear</small>
+  </div>
+</section>
+
+<section class="dark"><div class="in">
+  <h2>Counting down to the big day</h2><div class="rule"></div>
+  <div class="cd" id="cd"></div>
+</div></section>
+
+<section>
+  <h2>The Wedding Journey</h2><div class="rule"></div>
+  <p class="sub">Walk with us, function to function.</p>
+  <div class="events" id="events"></div>
+</section>
+
+<section class="dark" id="gallerySec"><div class="in">
+  <h2>Before the Vows</h2><div class="rule"></div>
+  <p class="sub">Little moments from the years that brought us here.</p>
+  <div class="gal" id="gal"></div>
+</div></section>
+
+<section id="videoSec" hidden>
+  <h2>Our Story</h2><div class="rule"></div>
+  <iframe class="video" id="yt" allowfullscreen loading="lazy" title="Wedding video"></iframe>
+</section>
+
+<footer>
+  <div>We await your gracious presence and your blessings</div>
+  <div class="te">శుభమస్తు</div>
+</footer>
+
+<button id="auto" aria-label="Auto scroll on/off" title="Auto scroll on/off">⇣</button>
+<button id="music" aria-label="Toggle music" title="Music on/off">♪</button>
+<audio id="bgm" loop preload="auto"></audio>
+<div id="lb"><img alt=""></div>
+
+<script>
+/* =====================================================
+   EDIT THIS BLOCK ONLY — everything else updates itself
+   Put your files in the /images and /music folders
+   ===================================================== */
+const CONFIG = {
+  groom: { name: "Satheesh", full: "Beligini Satheesh", parents: "Beliginimatam Apparao (Late) - Hymavathi", photo: "Images/groom.jpg" },
+  bride: { name: "Adithi",   full: "Vanguri Adithi",     parents: "Vanguri Uma - Upendar",              photo: "Images/bride.jpg" },
+  blessing: "|| Shree Ganeshay Namah ||",
+  coupleLine: "Two families, many blessings, one timeless celebration.",
+  weddingDate: "2026-12-04T08:48:00+05:30",   // used for countdown
+  dateText: "Friday, December 4, 2026 · 8:48 AM",
+  venue: "Ramleela Function Hall, Naidupeta, Chinnathanda, Khammam Rural",
+  ganeshaImage: "Images/ganesha.png.png",         // Lord Ganesha photo (transparent PNG looks best). If missing, ॐ is shown
+  firstPageBg: "Images/first-bg.png",         // FIRST PAGE background (shown faintly; change opacity in CSS ".door:before")
+  heroImage: "Images/hero.jpg",               // optional photo behind names + date (if missing, maroon is used)
+  autoScroll: true,                           // slow auto-scroll after opening (guest can stop it by touching the screen)
+  autoScrollSpeed: 60,                        // pixels per second — lower = slower
+  openAnimation: "doors",                     // "doors" | "slideup" | "zoom" | "fade"
+  music: "Music/songs.mp3",                    // your song (mp3)
+  youtubeId: "",                              // e.g. "xJKwD24GJtw" (leave "" to hide)
+  events: [
+    { title: "Haldi",          when: "3 Dec 2026 · 10:30 AM onwards", venue: "Beligini Sandeep Sravani Enclave", map: "https://maps.app.goo.gl/EEeVL7UqzDFFjUW2A", img: "Images/Haldi.jpg" },
+    { title: "Telugu Wedding", when: "4 Dec 2026 · 8:48 AM",          venue: "Ramleela Function Hall, Naidupeta, Chinnathanda, Khammam Rural", map: "https://www.google.com/maps/search/?api=1&query=Ramleela+Function+Hall+Naidupeta+Chinnathanda+Khammam", img: "Images/wedding.jpg" }
+  ],
+  gallery: [ "Images/g1.jpg","Images/g2.jpg","Images/g3.jpg","Images/g4.jpg","Images/g5.jpg","Images/g6.jpg" ]
+};
+/* ===================================================== */
+
+const $ = id => document.getElementById(id);
+const C = CONFIG;
+const guest = new URLSearchParams(location.search).get("to") || "";
+const bg = u => `url('${u}')`;
+
+document.title = `${C.groom.name} & ${C.bride.name} – Wedding Invitation`;
+$("toLine").textContent = guest ? `Dear ${guest},` : "";
+$("gateNames").textContent = `${C.groom.name} & ${C.bride.name}`;
+document.documentElement.style.setProperty("--gate-bg", bg(C.firstPageBg));
+$("gate").dataset.anim = C.openAnimation || "doors";
+$("hero").style.setProperty("--hero", bg(C.heroImage));
+$("blessing").textContent = C.blessing;
+$("h1").textContent = C.groom.name; $("h2").textContent = C.bride.name;
+$("heroDate").textContent = C.dateText; $("heroVenue").textContent = C.venue;
+$("coupleLine").textContent = C.coupleLine;
+
+$("couple").innerHTML = [C.groom, C.bride].map((p, i) => `
+  <div class="person"><div class="ph" style="background-image:${bg(p.photo)}"></div>
+  <h3>${p.full}</h3><small>${i ? "Daughter" : "Son"} of<br>${p.parents}</small></div>`).join("");
+
+$("events").innerHTML = C.events.map(e => `
+  <div class="ev"><div class="ic" style="background-image:${bg(e.img)}"></div>
+  <h3>${e.title}</h3><div class="t">${e.when}</div><div>${e.venue}</div>
+  <a href="${e.map}" target="_blank" rel="noopener">View map</a></div>`).join("");
+
+$("gal").innerHTML = C.gallery.map(src => `<img src="${src}" alt="Photo of the couple" loading="lazy" onerror="this.remove()">`).join("");
+$("gal").addEventListener("click", e => { if (e.target.tagName === "IMG") { $("lb").firstElementChild.src = e.target.src; $("lb").classList.add("on"); } });
+$("lb").onclick = () => $("lb").classList.remove("on");
+
+if (C.youtubeId) { $("yt").src = `https://www.youtube.com/embed/${C.youtubeId}?rel=0&modestbranding=1`; $("videoSec").hidden = false; }
+
+/* Countdown */
+function tick() {
+  let d = Math.max(0, new Date(C.weddingDate) - new Date()) / 1000;
+  const v = [["Days", 86400], ["Hours", 3600], ["Minutes", 60], ["Seconds", 1]].map(([l, s]) => {
+    const n = Math.floor(d / s); d -= n * s; return `<div><b>${String(n).padStart(2, "0")}</b><span>${l}</span></div>`;
+  });
+  $("cd").innerHTML = v.join("");
+}
+tick(); setInterval(tick, 1000);
+
+/* Music — tries several file names, and shows what went wrong when the link has ?debug=1 */
+const a = $("bgm"), mb = $("music");
+const SONGS = [...new Set([].concat(C.music, ["Music/songs.mp3","Music/song.mp3","Music/Songs.mp3","Music/Song.mp3","music/songs.mp3","music/song.mp3","songs.mp3","song.mp3"]))];
+let si = 0, wantPlay = false;
+const DEBUG = new URLSearchParams(location.search).has("debug");
+function note(t) {
+  if (!DEBUG) return;
+  let n = document.getElementById("dbg");
+  if (!n) { n = document.createElement("div"); n.id = "dbg"; n.style.cssText = "position:fixed;left:8px;right:8px;bottom:70px;z-index:99;background:#000c;color:#fff;font:13px/1.4 monospace;padding:8px;border-radius:6px"; document.body.appendChild(n); }
+  n.textContent = t;
+}
+const setIcon = () => mb.textContent = a.paused ? "✕" : "♪";
+const play = () => a.play().then(setIcon).catch(e => { note("play() blocked/failed: " + e.name + " – " + a.src); setIcon(); });
+a.addEventListener("error", () => {
+  note("Cannot load: " + SONGS[si]);
+  if (++si < SONGS.length) { a.src = SONGS[si]; a.load(); if (wantPlay) play(); }
+  else note("Music file not found. Tried: " + SONGS.join(", "));
+});
+a.addEventListener("canplay", () => note("Music loaded: " + SONGS[si]));
+a.src = SONGS[0];
+$("openBtn").onclick = () => {
+  wantPlay = true; play();
+  $("gate").classList.add("open");
+  window.playHero && window.playHero();
+  window.beginAutoScroll && window.beginAutoScroll();
+  setTimeout(() => $("gate").classList.add("hide"), 1500);
+};
+mb.onclick = () => { if (a.paused) { wantPlay = true; play(); } else { wantPlay = false; a.pause(); } setIcon(); };
+a.addEventListener("play", setIcon); a.addEventListener("pause", setIcon); setIcon();
+
+/* Image checker: open the site with ?debug=1 to see which photos are found */
+if (DEBUG) {
+  const list = [["Groom", C.groom.photo], ["Bride", C.bride.photo], ["Ganesha", C.ganeshaImage], ["First page bg", C.firstPageBg], ["Names screen bg", C.heroImage]]
+    .concat(C.events.map(e => ["Event: " + e.title, e.img]))
+    .concat(C.gallery.map((g, i) => ["Gallery " + (i + 1), g]));
+  const box = document.createElement("div");
+  box.style.cssText = "position:fixed;top:8px;left:8px;right:8px;max-height:60vh;overflow:auto;z-index:99;background:#000d;color:#fff;font:12px/1.5 monospace;padding:8px;border-radius:6px";
+  box.innerHTML = "<b>Image check</b> (tap to close)<br>";
+  box.onclick = () => box.remove();
+  document.body.appendChild(box);
+  list.forEach(([label, path]) => {
+    const row = document.createElement("div"); row.textContent = "… " + label + " → " + path; box.appendChild(row);
+    const t = new Image();
+    t.onload = () => { row.textContent = "OK   " + label + " → " + path; row.style.color = "#8f8"; };
+    t.onerror = () => { row.textContent = "MISSING  " + label + " → " + path; row.style.color = "#f88"; };
+    t.src = path;
+  });
+}
+
+/* Slow auto-scroll after opening */
+(function () {
+  const btn = $("auto");
+  const speed = C.autoScrollSpeed || 35;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let running = false, last = 0, pos = 0;
+  function frame(t) {
+    if (!running) return;
+    const dt = Math.min((t - last) / 1000, 0.1); last = t;
+    pos += speed * dt;
+    window.scrollTo({ top: pos, behavior: "instant" });
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (pos >= max - 1) return stop();
+    requestAnimationFrame(frame);
+  }
+  function start() {
+    if (running) return;
+    pos = window.scrollY; running = true; last = performance.now();
+    btn.textContent = "❚❚"; requestAnimationFrameNakshathram - Dhanussu Lagnam)</p>
+    <hr>
+    <div class="two">
+      <div><div class="nm" style="font-size:26px">Venue</div>
         <b>Ramleela Function Hall,<br>Naidupeta, Peddathanda</b><br>Khammam Rural (Mdl), Khammam (Dist.)
         <div class="te">రామ్‌లీల ఫంక్షన్‌హాల్,<br>నాయుడుపేట, పెద్దతండ,<br>ఖమ్మం రూరల్ మం॥.</div></div>
       <div><div class="nm" style="font-size:26px">Lunch</div>
