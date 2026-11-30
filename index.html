@@ -118,6 +118,8 @@ button.cta:hover,button.cta:focus-visible{background:var(--gold2)}
 footer{background:var(--maroon2);color:var(--gold2);text-align:center;padding:50px 20px 90px}
 footer .te{font:600 34px 'Noto Serif Telugu',serif;margin-top:10px}
 
+#auto{position:fixed;right:16px;bottom:72px;z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--maroon);color:var(--gold2);font-size:20px;cursor:pointer;display:none}
+#auto.on{display:block}
 /* Music button */
 #music{position:fixed;right:16px;bottom:16px;z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--gold);background:var(--maroon);color:var(--gold2);font-size:20px;cursor:pointer}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -209,6 +211,7 @@ footer .te{font:600 34px 'Noto Serif Telugu',serif;margin-top:10px}
   <div class="te">శుభమస్తు</div>
 </footer>
 
+<button id="auto" aria-label="Auto scroll on/off" title="Auto scroll on/off">⇣</button>
 <button id="music" aria-label="Toggle music" title="Music on/off">♪</button>
 <audio id="bgm" loop preload="auto"></audio>
 <div id="lb"><img alt=""></div>
@@ -229,6 +232,8 @@ const CONFIG = {
   ganeshaImage: "Images/ganesha.png",         // Lord Ganesha photo (transparent PNG looks best). If missing, ॐ is shown
   firstPageBg: "Images/first-bg.png",         // FIRST PAGE background (shown faintly; change opacity in CSS ".door:before")
   heroImage: "Images/hero.jpg",               // optional photo behind names + date (if missing, maroon is used)
+  autoScroll: true,                           // slow auto-scroll after opening (guest can stop it by touching the screen)
+  autoScrollSpeed: 60,                        // pixels per second — lower = slower
   openAnimation: "doors",                     // "doors" | "slideup" | "zoom" | "fade"
   music: "Music/songs.mp3",                    // your song (mp3)
   youtubeId: "",                              // e.g. "xJKwD24GJtw" (leave "" to hide)
@@ -305,10 +310,41 @@ $("openBtn").onclick = () => {
   wantPlay = true; play();
   $("gate").classList.add("open");
   window.playHero && window.playHero();
+  window.beginAutoScroll && window.beginAutoScroll();
   setTimeout(() => $("gate").classList.add("hide"), 1500);
 };
 mb.onclick = () => { if (a.paused) { wantPlay = true; play(); } else { wantPlay = false; a.pause(); } setIcon(); };
 a.addEventListener("play", setIcon); a.addEventListener("pause", setIcon); setIcon();
+
+/* Slow auto-scroll after opening */
+(function () {
+  const btn = $("auto");
+  const speed = C.autoScrollSpeed || 35;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let running = false, last = 0, pos = 0;
+  function frame(t) {
+    if (!running) return;
+    const dt = Math.min((t - last) / 1000, 0.1); last = t;
+    pos += speed * dt;
+    window.scrollTo({ top: pos, behavior: "instant" });
+    const max = document.documentElement.scrollHeight - innerHeight;
+    if (pos >= max - 1) return stop();
+    requestAnimationFrame(frame);
+  }
+  function start() {
+    if (running) return;
+    pos = window.scrollY; running = true; last = performance.now();
+    btn.textContent = "❚❚"; requestAnimationFrame(frame);
+  }
+  function stop() { running = false; btn.textContent = "⇣"; }
+  ["wheel", "touchstart", "mousedown", "keydown"].forEach(ev => addEventListener(ev, e => { if (e.target !== btn) stop(); }, { passive: true }));
+  btn.onclick = () => running ? stop() : start();
+  window.beginAutoScroll = () => {
+    if (C.autoScroll === false || reduce) return;
+    btn.classList.add("on");
+    setTimeout(start, 3000);
+  };
+})();
 
 /* Lord Ganesha (first page + names screen) — tries several file names */
 const GAN_FILES = [].concat(C.ganeshaImage, ["Images/ganesha.png","Images/ganesha.jpg","Images/ganesha.jpeg","Images/Ganesha.png","Images/Ganesha.jpg","Images/Ganesha.jpeg","images/ganesha.png","images/ganesha.jpg","ganesha.png","ganesha.jpg"]);
