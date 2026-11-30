@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vijay & Rashmika – Wedding Invitation</title>
-<meta property="og:title" content="Vijay & Rashmika – Wedding Invitation">
+<title>Satheesh & Adithi – Wedding Invitation</title>
+<meta property="og:title" content="Satheesh & Adithi – Wedding Invitation">
 <meta property="og:image" content="images/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -70,16 +70,6 @@ button.cta:hover,button.cta:focus-visible{background:var(--gold2)}
 #lb.on{display:flex}
 #lb img{max-height:92vh;max-width:94vw}
 
-/* RSVP */
-form{display:grid;gap:14px;max-width:460px;margin:auto;text-align:left}
-input,select,textarea{font:inherit;padding:12px;border:1px solid var(--gold);background:#fff;width:100%}
-label{font-size:15px}
-.choice{display:flex;gap:10px}
-.choice label{flex:1;border:1px solid var(--gold);padding:10px;text-align:center;cursor:pointer;background:#fff}
-.choice input{display:none}
-.choice input:checked+span{font-weight:bold}
-.choice label:has(input:checked){background:var(--maroon);color:var(--ivory)}
-.video{aspect-ratio:16/9;width:100%;border:2px solid var(--gold)}
 footer{background:var(--maroon2);color:var(--gold2);text-align:center;padding:50px 20px 90px}
 footer .te{font:600 34px 'Noto Serif Telugu',serif;margin-top:10px}
 
@@ -133,21 +123,6 @@ footer .te{font:600 34px 'Noto Serif Telugu',serif;margin-top:10px}
   <iframe class="video" id="yt" allowfullscreen loading="lazy" title="Wedding video"></iframe>
 </section>
 
-<section>
-  <h2>Bless Us With Your Presence</h2><div class="rule"></div>
-  <p class="sub">Let us know if you can join us, so we may keep a place for you.</p>
-  <form id="rsvp">
-    <input name="name" id="rName" placeholder="Your name" required>
-    <div class="choice">
-      <label><input type="radio" name="att" value="With joy, we will be there" checked><span>With joy, we will be there</span></label>
-      <label><input type="radio" name="att" value="With regret, we cannot come"><span>With regret, we cannot</span></label>
-    </div>
-    <select name="guests" aria-label="Number of guests"><option>1 guest</option><option>2 guests</option><option>3 guests</option><option>4 guests</option><option>5+ guests</option></select>
-    <textarea name="msg" rows="3" placeholder="Message for the couple (optional)"></textarea>
-    <button class="cta" type="submit">Send RSVP on WhatsApp</button>
-  </form>
-</section>
-
 <footer>
   <div>We await your gracious presence and your blessings</div>
   <div class="te">శుభమస్తు</div>
@@ -163,22 +138,19 @@ footer .te{font:600 34px 'Noto Serif Telugu',serif;margin-top:10px}
    Put your files in the /images and /music folders
    ===================================================== */
 const CONFIG = {
-  groom: { name: "Vijay",    full: "Vijay Deverakonda",  parents: "Deverakonda Govardhan Rao & Deverakonda Madhavi", photo: "images/groom.jpg" },
-  bride: { name: "Rashmika", full: "Rashmika Mandanna",  parents: "Madan Mandanna & Suman Mandanna",                 photo: "images/bride.jpg" },
+  groom: { name: "Satheesh", full: "Beligini Satheesh", parents: "Beligini Hymavathi & Apparao (Late)", photo: "images/groom.jpg" },
+  bride: { name: "Adithi",   full: "Vanguri Adithi",     parents: "Vanguri Uma & Upender",              photo: "images/bride.jpg" },
   blessing: "|| Shree Ganeshay Namah ||",
   coupleLine: "Two families, many blessings, one timeless celebration.",
-  weddingDate: "2026-10-26T10:00:00+05:30",   // used for countdown
-  dateText: "Monday, October 26, 2026",
-  venue: "ITC Mementos, Udaipur, Rajasthan",
+  weddingDate: "2026-12-04T08:48:00+05:30",   // used for countdown
+  dateText: "Friday, December 4, 2026 · 8:48 AM",
+  venue: "Ramleela Function Hall, Peddathanda, Warangal Cross Road, Khammam Rural",
   heroImage: "images/hero.jpg",
   music: "music/song.mp3",                    // your song (mp3)
   youtubeId: "",                              // e.g. "xJKwD24GJtw" (leave "" to hide)
-  whatsappNumber: "919999999999",             // RSVPs go here (country code + number, no +)
   events: [
-    { title: "Mehendi",         when: "24 Oct 2026 · 5:00 PM onwards",  venue: "ITC Mementos, Udaipur", map: "https://maps.google.com", img: "images/mehendi.jpg" },
-    { title: "Haldi & Sangeet", when: "25 Oct 2026 · 10:48 AM",         venue: "ITC Mementos, Udaipur", map: "https://maps.google.com", img: "images/haldi.jpg" },
-    { title: "Telugu Wedding",  when: "26 Oct 2026 · 10:00 AM onwards", venue: "ITC Mementos, Udaipur", map: "https://maps.google.com", img: "images/wedding.jpg" },
-    { title: "Kodava Ceremony", when: "26 Oct 2026 · 6:30 PM onwards",  venue: "ITC Mementos, Udaipur", map: "https://maps.google.com", img: "images/kodava.jpg" }
+    { title: "Haldi",          when: "3 Dec 2026 · 10:30 AM onwards", venue: "Ramleela Function Hall, Peddathanda, Khammam Rural", map: "https://www.google.com/maps/search/?api=1&query=Ramleela+Function+Hall+Peddathanda+Khammam", img: "images/haldi.jpg" },
+    { title: "Telugu Wedding", when: "4 Dec 2026 · 8:48 AM",          venue: "Ramleela Function Hall, Peddathanda, Khammam Rural", map: "https://www.google.com/maps/search/?api=1&query=Ramleela+Function+Hall+Peddathanda+Khammam", img: "images/wedding.jpg" }
   ],
   gallery: [ "images/g1.jpg","images/g2.jpg","images/g3.jpg","images/g4.jpg","images/g5.jpg","images/g6.jpg" ]
 };
@@ -198,7 +170,6 @@ $("blessing").textContent = C.blessing;
 $("h1").textContent = C.groom.name; $("h2").textContent = C.bride.name;
 $("heroDate").textContent = C.dateText; $("heroVenue").textContent = C.venue;
 $("coupleLine").textContent = C.coupleLine;
-if (guest) $("rName").value = guest;
 
 $("couple").innerHTML = [C.groom, C.bride].map((p, i) => `
   <div class="person"><div class="ph" style="background-image:${bg(p.photo)}"></div>
@@ -233,13 +204,6 @@ $("openBtn").onclick = () => { $("gate").classList.add("hide"); a.play().catch((
 mb.onclick = () => { a.paused ? a.play().catch(() => {}) : a.pause(); setIcon(); };
 a.addEventListener("play", setIcon); a.addEventListener("pause", setIcon); setIcon();
 
-/* RSVP via WhatsApp */
-$("rsvp").addEventListener("submit", e => {
-  e.preventDefault();
-  const f = new FormData(e.target);
-  const text = `${f.get("att")}\nName: ${f.get("name")}\nGuests: ${f.get("guests")}` + (f.get("msg") ? `\nMessage: ${f.get("msg")}` : "") + `\n(${C.groom.name} & ${C.bride.name} wedding)`;
-  window.open(`https://wa.me/${C.whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank");
-});
 </script>
 </body>
 </html>
